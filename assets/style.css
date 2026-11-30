@@ -143,3 +143,9 @@ body.home > footer{display:none}
 @media (max-width:700px){.top{position:static}.bar2{top:0}html{scroll-padding-top:20px}main{margin:12px 8px;padding:20px 14px}.sec-t h2::before,.sec-t h2::after{width:24px}.ctl2 select{max-width:100%}.ctl2 label{flex:1 1 200px;display:flex;flex-direction:column;gap:4px}.ctl2 label.cb{flex-direction:row}}
 @media (prefers-reduced-motion:reduce){.hl,.clk{animation:none}.card{transition:none}}
 @media print{.top .menu,.top::before,.pn,.ctl,.btn,.bar2,.qlink,.stage,.ctl2{display:none}.top{position:static;box-shadow:none}main{box-shadow:none;margin:0}body{background:#fff}.sc,.w{overflow:visible}.sc svg{min-width:0}tr,figure,.q{break-inside:avoid}details{display:block}}
+
+/* Animation tracks navigation */
+.theme-btn{transition:all .2s ease;font-weight:600}
+.theme-btn.active{background:#a4373a !important;color:#fff !important;border:2px solid #a4373a !important;box-shadow:0 4px 12px rgba(164,55,58,.35) !important}
+.theme-btn.alt{background:#fff !important;color:var(--navy) !important;border:2px solid #ddd !important;box-shadow:none !important}
+.theme-btn.alt:hover{border-color:#a4373a !important;color:#a4373a !important;background:#fdf6f6 !important}
