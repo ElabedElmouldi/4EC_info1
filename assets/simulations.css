@@ -1,0 +1,559 @@
+/* Styles pour les simulations interactives Access 2016 */
+
+/* Sélecteur principal d'onglets de simulation */
+.sim-tabs {
+  display: flex;
+  gap: 8px;
+  background: var(--soft);
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--bd);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.sim-tab-btn {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1rem;
+  background: #fff;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.sim-tab-btn:hover {
+  background: #fdfdfd;
+  border-color: var(--main);
+  transform: translateY(-1px);
+}
+.sim-tab-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+  box-shadow: 0 4px 12px rgba(11,37,89,0.25);
+}
+.sim-tab-btn.active .tab-badge {
+  background: var(--gold);
+  color: var(--navy);
+}
+.tab-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: var(--bd);
+  color: var(--mut);
+  font-family: "Source Sans 3", Arial, sans-serif;
+  font-weight: 600;
+}
+
+/* Enveloppe de la fenêtre Access 2016 */
+.access-window {
+  background: #ffffff;
+  border: 2px solid #a4373a;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+  overflow: hidden;
+  margin: 20px 0 30px;
+}
+.access-titlebar {
+  background: #a4373a;
+  color: #ffffff;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.3px;
+  user-select: none;
+}
+.access-title-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.access-app-icon {
+  background: #fff;
+  color: #a4373a;
+  font-weight: 900;
+  font-size: 0.8rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+}
+.access-window-controls {
+  display: flex;
+  gap: 6px;
+}
+.access-win-btn {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+  background: rgba(255,255,255,0.4);
+}
+
+/* Ruban Access 2016 */
+.access-ribbon {
+  background: #f3f3f3;
+  border-bottom: 1px solid #d4d4d4;
+  padding: 6px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  user-select: none;
+}
+.ribbon-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 12px;
+  border-right: 1px solid #d4d4d4;
+}
+.ribbon-group:last-child {
+  border-right: none;
+}
+.ribbon-label {
+  font-size: 0.72rem;
+  color: #666;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-right: 4px;
+}
+.ribbon-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: #ffffff;
+  border: 1px solid #c7c7c7;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #222;
+  cursor: pointer;
+  transition: all .15s ease;
+  min-width: 58px;
+}
+.ribbon-btn:hover {
+  background: #e5effa;
+  border-color: #70a0d0;
+}
+.ribbon-btn.active {
+  background: #cce4f7;
+  border-color: #3388cc;
+  color: #0b2559;
+  font-weight: 700;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+.ribbon-btn.run-btn {
+  background: #fdf2f2;
+  border-color: #d9534f;
+  color: #b3261e;
+}
+.ribbon-btn.run-btn:hover {
+  background: #b3261e;
+  color: #fff;
+  border-color: #b3261e;
+}
+.ribbon-btn-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* Conteneur de travail Access */
+.access-workspace {
+  background: #eaecef;
+  min-height: 420px;
+  position: relative;
+  overflow-x: auto;
+  padding: 16px;
+}
+
+/* Tables Access (fenêtres de table dans Relations ou Création de Requête) */
+.access-tables-canvas {
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+  position: relative;
+  padding: 10px 10px 30px;
+  min-width: 740px;
+}
+.access-table-box {
+  background: #ffffff;
+  border: 1px solid #7f8c8d;
+  border-radius: 3px;
+  width: 175px;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+  font-size: 0.84rem;
+  z-index: 2;
+  position: relative;
+  flex-shrink: 0;
+}
+.access-table-header {
+  background: #a4373a;
+  color: #fff;
+  font-weight: 700;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+.access-fields-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  background: #fff;
+}
+.access-field-item {
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  user-select: none;
+  transition: background .12s ease;
+}
+.access-field-item:hover {
+  background: #eaf1fc;
+  color: var(--navy);
+}
+.access-field-item.pk {
+  font-weight: 700;
+  color: #0b2559;
+}
+.access-field-item.selected-source {
+  background: #d4edda;
+  border-left: 3px solid #28a745;
+}
+.access-field-item.selected-target {
+  background: #cce5ff;
+  border-left: 3px solid #007bff;
+}
+.access-key-ico {
+  color: var(--goldd);
+  font-size: 0.85rem;
+}
+
+/* Zone SVG pour tracer les relations */
+.relations-svg-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Grille QBE Access 2016 */
+.qbe-container {
+  background: #ffffff;
+  border-top: 2px solid #c7c7c7;
+  overflow-x: auto;
+  margin-top: 14px;
+}
+.qbe-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  min-width: 680px;
+}
+.qbe-table th, .qbe-table td {
+  border: 1px solid #c0c0c0;
+  padding: 4px 6px;
+  vertical-align: middle;
+}
+.qbe-header-col {
+  background: #e6e6e6;
+  font-weight: 700;
+  width: 120px;
+  color: #333;
+  text-align: right;
+  padding-right: 10px !important;
+}
+.qbe-col-cell {
+  background: #fff;
+  min-width: 140px;
+}
+.qbe-col-cell select, .qbe-col-cell input[type="text"] {
+  width: 100%;
+  font-size: 0.84rem;
+  padding: 3px 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 2px;
+}
+.qbe-col-cell select:focus, .qbe-col-cell input[type="text"]:focus {
+  border-color: #3388cc;
+  background: #fff;
+  outline: none;
+}
+.qbe-show-check {
+  display: block;
+  margin: 0 auto;
+  cursor: pointer;
+}
+.qbe-action-row {
+  background: #fff8e6;
+  font-weight: 600;
+}
+.qbe-action-row .qbe-header-col {
+  background: #fce8b2;
+  color: #8a6300;
+}
+
+/* Boîte de dialogue modale Access 2016 */
+.access-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 14px;
+}
+.access-dialog {
+  background: #ffffff;
+  border: 1px solid #7f8c8d;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+  border-radius: 4px;
+  width: 520px;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.88rem;
+  animation: dlgPop .2s ease-out;
+}
+@keyframes dlgPop {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.dialog-header {
+  background: #a4373a;
+  color: #fff;
+  font-weight: 700;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dialog-close {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.dialog-body {
+  padding: 16px;
+  color: #222;
+}
+.dialog-footer {
+  background: #f3f3f3;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid #e0e0e0;
+}
+.dialog-btn {
+  padding: 6px 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  border-radius: 3px;
+  border: 1px solid #a0a0a0;
+  background: #f8f8f8;
+  cursor: pointer;
+}
+.dialog-btn:hover {
+  background: #e5effa;
+  border-color: #3388cc;
+}
+.dialog-btn.primary {
+  background: #a4373a;
+  color: #fff;
+  border-color: #8b2d30;
+}
+.dialog-btn.primary:hover {
+  background: #8b2d30;
+}
+
+/* Feuille de données Access (Datasheet) */
+.access-datasheet {
+  background: #ffffff;
+  padding: 0;
+  overflow-x: auto;
+}
+.datasheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.datasheet-table th {
+  background: #e1e4e8;
+  color: #111;
+  font-weight: 700;
+  padding: 6px 10px;
+  border: 1px solid #b8bcc2;
+  text-align: left;
+}
+.datasheet-table td {
+  padding: 6px 10px;
+  border: 1px solid #d4d7dc;
+  color: #222;
+}
+.datasheet-table tr:nth-child(even) {
+  background: #fafbfc;
+}
+.datasheet-table tr:hover {
+  background: #eef4fc;
+}
+.datasheet-status {
+  background: #f0f0f0;
+  border-top: 1px solid #d0d0d0;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  color: #555;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Assistant Importation / Exportation */
+.wizard-box {
+  background: #ffffff;
+  border: 1px solid #c0c0c0;
+  border-radius: 4px;
+  display: flex;
+  min-height: 360px;
+}
+.wizard-sidebar {
+  width: 170px;
+  background: #f5f6f8;
+  border-right: 1px solid #e0e0e0;
+  padding: 16px 12px;
+  flex-shrink: 0;
+}
+.wizard-step-indicator {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.wizard-step-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #777;
+  font-weight: 600;
+}
+.wizard-step-item.active {
+  color: #a4373a;
+  font-weight: 700;
+}
+.wizard-step-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ddd;
+  color: #555;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+}
+.wizard-step-item.active .wizard-step-circle {
+  background: #a4373a;
+  color: #fff;
+}
+.wizard-step-item.done .wizard-step-circle {
+  background: #28a745;
+  color: #fff;
+}
+.wizard-content {
+  flex: 1;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+}
+.wizard-body {
+  flex: 1;
+}
+.wizard-footer {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 14px;
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Instructions pédagogiques & alertes */
+.sim-help-card {
+  background: #fdfaf2;
+  border: 1px solid #f2e3be;
+  border-left: 4px solid var(--goldd);
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.sim-help-card b {
+  color: var(--navy);
+}
+
+.sim-sql-box {
+  background: #1e2430;
+  color: #79c0ff;
+  font-family: Consolas, Monaco, "Courier New", monospace;
+  padding: 14px 16px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  border: 1px solid #30363d;
+}
+.sim-sql-keyword {
+  color: #ff7b72;
+  font-weight: 700;
+}
+.sim-sql-str {
+  color: #a5d6ff;
+}
+
+/* Badges de types de requêtes */
+.q-type-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.badge-select { background: #e3ecfb; color: #1a4fa0; }
+.badge-param { background: #e8f5e9; color: #2e7d32; }
+.badge-update { background: #fff3e0; color: #e65100; }
+.badge-delete { background: #ffebee; color: #c62828; }
+.badge-insert { background: #f3e5f5; color: #7b1fa2; }

@@ -56,6 +56,7 @@ Ensuite, activer Pages comme aux étapes 6 et 7 ci-dessus.
 | `index.html` | Accueil et plan du cours |
 | `ch1-introduction.html` à `ch8-import-export.html` | Chapitres 1 à 8, plus `ch3b-conception.html` et `ch7b-exemples-requetes.html` |
 | `animation.html` | Animation guidée : créer une base Access |
+| `simulations.html` | Simulations interactives Access 2016 : Relations, Requêtes Mode Création (Sélection, Paramètre, MAJ, Suppression, Ajout), Import / Export Excel & CSV |
 | `exercices.html`, `devoir-synthese.html`, `resume-exercices.html` | Exercices gradués, devoir de synthèse, résumé |
 | `qcm.html` | 100 QCM avec correction automatique et examen blanc |
 | `progression.html` | Suivi de la progression |

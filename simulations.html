@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Simulations interactives Access 2016 : création de relations, requêtes en mode création (sélection, paramètre, mise à jour, suppression, ajout), importation et exportation Excel et CSV. Proposé par Elabed Elmouldi."><title>Simulations interactives — Bases de données et Access 2016</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/simulations.css"></head><body><header class="top"><div class="bar"><a class="brand" href="index.html">Bases de données et Access 2016</a><span class="sig">proposé par Elabed Elmouldi</span></div><nav class="menu" aria-label="Navigation du cours"><a href="index.html" data-page="index.html" title="Accueil">Accueil</a><a href="ch1-introduction.html" data-page="ch1-introduction.html" title="1. Introduction aux bases de données">Ch. 1</a><a href="ch2-sgbd.html" data-page="ch2-sgbd.html" title="2. Les systèmes de gestion de bases de données (SGBD)">Ch. 2</a><a href="ch3-relationnel.html" data-page="ch3-relationnel.html" title="3. Les bases de données relationnelles">Ch. 3</a><a href="ch3b-conception.html" data-page="ch3b-conception.html" title="3 bis. Conception d'une base de données : du modèle entité-association au schéma relationnel">Ch. 3 bis</a><a href="ch4-creation-base.html" data-page="ch4-creation-base.html" title="4. Application avec Access 2016 : création d'une base">Ch. 4</a><a href="ch5-tables.html" data-page="ch5-tables.html" title="5. Création des tables">Ch. 5</a><a href="ch6-relations.html" data-page="ch6-relations.html" title="6. Création des relations">Ch. 6</a><a href="animation.html" data-page="animation.html" title="Animation : créer une base Access 2016">Animation</a><a href="simulations.html" data-page="simulations.html" class="on" title="Simulations interactives Access 2016 (Relations, Requêtes, Import/Export)">Simulations</a><a href="ch7-requetes.html" data-page="ch7-requetes.html" title="7. Les requêtes">Ch. 7</a><a href="ch7b-exemples-requetes.html" data-page="ch7b-exemples-requetes.html" title="7. Exemples de requêtes : énoncé, mode Création et résultat">Ch. 7 (suite)</a><a href="ch8-import-export.html" data-page="ch8-import-export.html" title="8. Importation et exportation (Excel et CSV)">Ch. 8</a><a href="exercices.html" data-page="exercices.html" title="Exercices gradués (3 niveaux)">Exercices</a><a href="devoir-synthese.html" data-page="devoir-synthese.html" title="Devoir de synthèse">Devoir</a><a href="resume-exercices.html" data-page="resume-exercices.html" title="Résumé et exercices du cours">Résumé</a><a href="qcm.html" data-page="qcm.html" title="QCM d'auto-évaluation (100 questions)">QCM</a><a href="progression.html" data-page="progression.html" title="Ma progression">Suivi</a><a href="mes-regles.html" data-page="mes-regles.html" title="Mes règles d'or pour la vie">Mes règles</a></nav></header><main>
+<h1>Simulations interactives : Access 2016 en pratique</h1>
+<div class="box obj"><b>Objectifs pédagogiques de cet atelier interactif</b><ul><li><b>Relations</b> : Manipuler la fenêtre Relations d'Access, relier clé primaire et clé étrangère, configurer l'intégrité référentielle et tester les contraintes.</li><li><b>Requêtes en mode Création</b> : Construire et exécuter les 5 grands types de requêtes au programme : sélection simple, requête paramétrée, requête de mise à jour, requête de suppression et requête d'ajout.</li><li><b>Import / Export</b> : Pratiquer pas-à-pas les assistants d'importation et d'exportation avec des fichiers Excel (.xlsx) et CSV.</li></ul></div>
+
+<!-- Barre d'onglets de simulation -->
+<div class="sim-tabs" role="tablist">
+  <button type="button" class="sim-tab-btn active" data-slug="relations" data-target="sec-relations">
+    <span>🔗 1. Création des relations</span>
+    <span class="tab-badge">1 à ∞</span>
+  </button>
+  <button type="button" class="sim-tab-btn" data-slug="requetes" data-target="sec-requetes">
+    <span>🔍 2. Requêtes (Mode Création)</span>
+    <span class="tab-badge">QBE &amp; SQL</span>
+  </button>
+  <button type="button" class="sim-tab-btn" data-slug="import-export" data-target="sec-import-export">
+    <span>📁 3. Importation &amp; Exportation</span>
+    <span class="tab-badge">Excel / CSV</span>
+  </button>
+</div>
+
+<!-- =========================================================================
+     SECTION 1 : SIMULATION DES RELATIONS
+     ========================================================================= -->
+<section id="sec-relations" class="sim-section" style="display:block;">
+  <div class="sim-help-card">
+    <b>Mode d'emploi :</b> Cliquez sur un champ clé primaire (ex : <code>CLIENT.IdClient</code>), puis cliquez sur le champ correspondant dans la table liée (ex : <code>COMMANDE.IdClient</code>). La boîte officielle <b>« Modifier les relations »</b> d'Access s'ouvre pour régler l'intégrité référentielle et les cascades. Utilisez les boutons de test en bas pour vérifier le blocage d'orphelins !
+  </div>
+
+  <div class="access-window">
+    <div class="access-titlebar">
+      <div class="access-title-left">
+        <span class="access-app-icon">A</span>
+        <span>Microsoft Access 2016 — [Relations : Gestion Commerciale]</span>
+      </div>
+      <div class="access-window-controls">
+        <span class="access-win-btn"></span><span class="access-win-btn"></span><span class="access-win-btn"></span>
+      </div>
+    </div>
+
+    <!-- Ruban Access Relations -->
+    <div class="access-ribbon">
+      <div class="ribbon-group">
+        <span class="ribbon-label">Outils :</span>
+        <button type="button" class="ribbon-btn" id="rel-reset-btn" title="Réinitialiser les relations par défaut">
+          <span class="ribbon-btn-icon">🔄</span>
+          <span>Par défaut</span>
+        </button>
+        <button type="button" class="ribbon-btn" id="rel-clear-btn" title="Effacer toutes les relations pour vous entraîner à les recréer">
+          <span class="ribbon-btn-icon">🗑️</span>
+          <span>Effacer tout</span>
+        </button>
+      </div>
+      <div class="ribbon-group">
+        <span class="ribbon-label">Affichage :</span>
+        <button type="button" class="ribbon-btn active" title="Toutes les relations">
+          <span class="ribbon-btn-icon">🔀</span>
+          <span>Toutes</span>
+        </button>
+        <button type="button" class="ribbon-btn" title="Relations directes">
+          <span class="ribbon-btn-icon">↔️</span>
+          <span>Directes</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Espace de dessin des tables et liaisons -->
+    <div class="access-workspace" id="relations-canvas">
+      <svg class="relations-svg-layer" id="relations-svg"></svg>
+      <div class="access-tables-canvas" id="relations-tables-container">
+        <!-- Tables générées dynamiquement -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Panneau de test et journal des contraintes d'intégrité -->
+  <div class="box" style="margin-top:16px;">
+    <h3 style="margin:0 0 10px;color:var(--navy);font-size:1.05rem;">🧪 Bac à sable : Tester l'intégrité référentielle en direct</h3>
+    <p style="margin:0 0 14px;color:var(--mut);font-size:0.9rem;">
+      Testez les 2 règles d'or d'Access : le refus des enregistrements orphelins et le comportement lors de la suppression d'un enregistrement parent.
+    </p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <button type="button" class="btn alt" id="rel-test-orphan">➕ Tenter d'insérer une commande pour IdClient=99 (inexistant)</button>
+      <button type="button" class="btn alt" id="rel-test-delete">❌ Tenter de supprimer le client 1 (ayant 2 commandes)</button>
+    </div>
+    <div style="background:#f4f6fa;border-left:4px solid var(--navy);padding:10px 14px;font-size:0.88rem;border-radius:4px;" id="rel-log-text">
+      Prêt. Cliquez sur un champ clé pour créer une relation ou sur un bouton de test ci-dessus.
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     SECTION 2 : SIMULATION DES REQUÊTES EN MODE CRÉATION
+     ========================================================================= -->
+<section id="sec-requetes" class="sim-section" style="display:none;">
+  <div class="sim-help-card">
+    <b>Mode d'emploi du Mode Création Access :</b> Choisissez le type de requête dans le ruban ci-dessous (ou chargez un preset direct). Observez l'adaptation de la <b>grille QBE</b> (apparition des lignes <i>Mise à jour</i>, <i>Supprimer</i> ou <i>Ajouter à</i>). Cliquez sur le bouton rouge <b>[! Exécuter]</b> pour lancer l'action ou basculez entre <b>Mode Création</b>, <b>Mode Feuille de données</b> et <b>Mode SQL</b>.
+  </div>
+
+  <div class="access-window">
+    <div class="access-titlebar">
+      <div class="access-title-left">
+        <span class="access-app-icon">A</span>
+        <span>Microsoft Access 2016 — [Outils de requête - Mode Création]</span>
+      </div>
+      <div class="access-window-controls">
+        <span class="access-win-btn"></span><span class="access-win-btn"></span><span class="access-win-btn"></span>
+      </div>
+    </div>
+
+    <!-- Ruban Access Outils de Requête -->
+    <div class="access-ribbon">
+      <!-- Vues -->
+      <div class="ribbon-group">
+        <span class="ribbon-label">Affichage :</span>
+        <button type="button" class="ribbon-btn q-view-selector active" data-view="DESIGN" title="Mode Création (grille QBE)">
+          <span class="ribbon-btn-icon">📐</span>
+          <span>Création</span>
+        </button>
+        <button type="button" class="ribbon-btn q-view-selector" data-view="DATASHEET" title="Mode Feuille de données (résultats réels)">
+          <span class="ribbon-btn-icon">📊</span>
+          <span>Données</span>
+        </button>
+        <button type="button" class="ribbon-btn q-view-selector" data-view="SQL" title="Mode SQL (code SQL généré)">
+          <span class="ribbon-btn-icon">💻</span>
+          <span>SQL</span>
+        </button>
+      </div>
+
+      <!-- Exécuter -->
+      <div class="ribbon-group">
+        <button type="button" class="ribbon-btn run-btn" id="q-run-btn" title="Exécuter la requête active">
+          <span class="ribbon-btn-icon" style="font-size:1.3rem;">❗</span>
+          <span>Exécuter</span>
+        </button>
+      </div>
+
+      <!-- Types de requête -->
+      <div class="ribbon-group">
+        <span class="ribbon-label">Type de requête :</span>
+        <button type="button" class="ribbon-btn q-type-selector active" data-type="SELECT" title="Sélection simple">
+          <span class="ribbon-btn-icon">📋</span>
+          <span>Sélection</span>
+        </button>
+        <button type="button" class="ribbon-btn q-type-selector" data-type="PARAM" title="Sélection avec critère de paramètre">
+          <span class="ribbon-btn-icon">💬</span>
+          <span>Paramètre</span>
+        </button>
+        <button type="button" class="ribbon-btn q-type-selector" data-type="UPDATE" title="Mise à jour (UPDATE)">
+          <span class="ribbon-btn-icon">✏️</span>
+          <span>Mise à jour</span>
+        </button>
+        <button type="button" class="ribbon-btn q-type-selector" data-type="DELETE" title="Suppression (DELETE)">
+          <span class="ribbon-btn-icon">❌</span>
+          <span>Suppression</span>
+        </button>
+        <button type="button" class="ribbon-btn q-type-selector" data-type="INSERT" title="Requête Ajout (INSERT INTO)">
+          <span class="ribbon-btn-icon">📥</span>
+          <span>Ajout</span>
+        </button>
+      </div>
+
+      <!-- Reset DB -->
+      <div class="ribbon-group">
+        <button type="button" class="ribbon-btn" id="q-reset-db-btn" title="Réinitialiser les données pour retester les requêtes">
+          <span class="ribbon-btn-icon">🔁</span>
+          <span>Reset Base</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Zone principale de travail de la requête -->
+    <div class="access-workspace" style="min-height:360px;">
+      
+      <!-- 1. VUE CRÉATION (Tables en haut + Grille QBE en bas) -->
+      <div id="q-design-area" style="display:block;">
+        <div class="access-tables-canvas" id="q-tables-container" style="min-width:auto;padding-bottom:10px;">
+          <!-- Fenêtres des tables de la requête -->
+        </div>
+
+        <div class="qbe-container" id="qbe-grid-container">
+          <!-- Grille QBE dynamique -->
+        </div>
+      </div>
+
+      <!-- 2. VUE FEUILLE DE DONNÉES (Tableau de résultat) -->
+      <div id="q-datasheet-area" style="display:none;" class="access-datasheet">
+        <div id="datasheet-table-container">
+          <!-- Tableau généré -->
+        </div>
+        <div class="datasheet-status">
+          <span id="datasheet-status-text">Enregistrement : 1 sur 5</span>
+          <span>Mode Feuille de données</span>
+        </div>
+      </div>
+
+      <!-- 3. VUE SQL -->
+      <div id="q-sql-area" style="display:none;padding:12px;">
+        <p style="margin:0 0 8px;font-size:0.88rem;color:#444;font-weight:700;">Code SQL généré automatiquement par Access 2016 :</p>
+        <div class="sim-sql-box" id="q-sql-code"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Explication de la requête active -->
+  <div class="box" style="margin-top:16px;">
+    <h3 style="margin:0 0 8px;color:var(--navy);font-size:1.05rem;">💡 Analyse de la requête</h3>
+    <div id="q-help-text" style="color:var(--mut);font-size:0.92rem;line-height:1.5;">
+      Chargement de la requête...
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     SECTION 3 : SIMULATION IMPORTATION ET EXPORTATION
+     ========================================================================= -->
+<section id="sec-import-export" class="sim-section" style="display:none;">
+  <div class="sim-help-card">
+    <b>Mode d'emploi des échanges de données :</b> Pratiquez les trois scénarios officiels d'Access 2016 : l'assistant d'importation Excel (.xlsx) avec la détection de la ligne d'en-têtes, l'assistant d'importation CSV avec le séparateur point-virgule et l'encodage UTF-8, et enfin l'exportation vers Excel ou CSV avec téléchargement réel du fichier.
+  </div>
+
+  <!-- Sous-onglets Import / Export -->
+  <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+    <button type="button" class="btn io-subtab-btn active" data-subtab="IMPORT_EXCEL">📊 1. Assistant Importation Excel (.xlsx)</button>
+    <button type="button" class="btn alt io-subtab-btn" data-subtab="IMPORT_CSV">📄 2. Assistant Importation Fichier texte / CSV</button>
+    <button type="button" class="btn alt io-subtab-btn" data-subtab="EXPORT">💾 3. Assistant Exportation (Excel / CSV)</button>
+  </div>
+
+  <div class="access-window">
+    <div class="access-titlebar">
+      <div class="access-title-left">
+        <span class="access-app-icon">A</span>
+        <span>Microsoft Access 2016 — [Données externes : Assistant Import / Export]</span>
+      </div>
+      <div class="access-window-controls">
+        <span class="access-win-btn"></span><span class="access-win-btn"></span><span class="access-win-btn"></span>
+      </div>
+    </div>
+
+    <div class="access-workspace" style="background:#fff;padding:16px;">
+
+      <!-- A. ASSISTANT IMPORT EXCEL -->
+      <div id="wizard-import-excel" class="wizard-box" style="display:flex;">
+        <div class="wizard-sidebar">
+          <div class="wizard-step-indicator">
+            <div class="wizard-step-item active" id="excel-ind-1">
+              <span class="wizard-step-circle">1</span>
+              <span>Feuille de calcul</span>
+            </div>
+            <div class="wizard-step-item" id="excel-ind-2">
+              <span class="wizard-step-circle">2</span>
+              <span>En-têtes</span>
+            </div>
+            <div class="wizard-step-item" id="excel-ind-3">
+              <span class="wizard-step-circle">3</span>
+              <span>Clé &amp; Fin</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wizard-content">
+          <div class="wizard-body">
+            <!-- Étape 1 -->
+            <div id="excel-step-1" style="display:block;">
+              <h3 style="margin:0 0 10px;color:#a4373a;font-size:1.1rem;">Assistant Importation de feuille de calcul — Étape 1</h3>
+              <p style="font-size:0.9rem;color:#444;">Fichier sélectionné : <code>C:\TP\Donnees_Clients.xlsx</code></p>
+              <div style="background:#f9f9f9;padding:12px;border:1px solid #ddd;border-radius:4px;margin-bottom:14px;">
+                <b>Afficher les feuilles de calcul :</b>
+                <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+                  <label><input type="radio" name="excel-sheet-choice" checked> ◉ Feuille : <b>CLIENTS</b> (5 lignes)</label>
+                  <label><input type="radio" name="excel-sheet-choice"> ○ Feuille : <b>PRODUITS</b> (5 lignes)</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Étape 2 -->
+            <div id="excel-step-2" style="display:none;">
+              <h3 style="margin:0 0 10px;color:#a4373a;font-size:1.1rem;">Assistant Importation de feuille de calcul — Étape 2</h3>
+              <p style="font-size:0.9rem;color:#444;">Vérifiez si la première ligne du classeur contient les noms des colonnes :</p>
+              <label style="display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#0b2559;cursor:pointer;background:#eef4fc;padding:8px 12px;border-radius:4px;margin-bottom:14px;">
+                <input type="checkbox" id="excel-header-cb" checked>
+                ☑ La première ligne contient les en-têtes de colonnes
+              </label>
+              <div id="excel-preview-table" style="max-height:160px;overflow-y:auto;border:1px solid #ccc;">
+                <!-- Aperçu dynamique -->
+              </div>
+            </div>
+
+            <!-- Étape 3 -->
+            <div id="excel-step-3" style="display:none;">
+              <h3 style="margin:0 0 10px;color:#a4373a;font-size:1.1rem;">Assistant Importation de feuille de calcul — Étape 3</h3>
+              <div style="background:#f9f9f9;padding:12px;border:1px solid #ddd;border-radius:4px;margin-bottom:14px;font-size:0.9rem;">
+                <b>Définition de la clé primaire :</b>
+                <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+                  <label><input type="radio" name="excel-pk-choice"> ○ Laisser Access ajouter une clé primaire (NuméroAuto)</label>
+                  <label><input type="radio" name="excel-pk-choice" checked> ◉ <b>Choisir ma propre clé primaire :</b> <code>IdClient</code></label>
+                  <label><input type="radio" name="excel-pk-choice"> ○ Pas de clé primaire</label>
+                </div>
+              </div>
+              <p style="font-size:0.9rem;color:#444;">Importer vers la table : <input type="text" value="CLIENTS_IMPORTES" style="font-weight:700;padding:4px 8px;width:200px;"></p>
+            </div>
+          </div>
+
+          <div class="wizard-footer">
+            <span style="font-size:0.85rem;color:#777;">Access 2016 · Assistant Excel</span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn alt" id="excel-prev-btn" disabled>&lt; Précédent</button>
+              <button type="button" class="btn" id="excel-next-btn">Suivant &gt;</button>
+              <button type="button" class="btn" id="excel-finish-btn" style="display:none;background:#a4373a;">Terminer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B. ASSISTANT IMPORT CSV / TEXTE -->
+      <div id="wizard-import-csv" class="wizard-box" style="display:none;">
+        <div class="wizard-content">
+          <div class="wizard-body">
+            <h3 style="margin:0 0 10px;color:#a4373a;font-size:1.1rem;">Assistant Importation de texte (CSV)</h3>
+            <p style="font-size:0.9rem;color:#444;">Fichier texte délimité : <code>Donnees_Clients.csv</code></p>
+            
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+              <div style="background:#f9f9f9;padding:12px;border:1px solid #ddd;border-radius:4px;font-size:0.9rem;">
+                <b>Séparateur de champs :</b>
+                <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+                  <label><input type="radio" name="csv-sep" value=";" checked> ◉ <b>Point-virgule (;)</b> (Standard français / tunisien)</label>
+                  <label><input type="radio" name="csv-sep" value=","> ○ Virgule (,) (Standard US : testez pour voir l'erreur !)</label>
+                </div>
+              </div>
+
+              <div style="background:#f9f9f9;padding:12px;border:1px solid #ddd;border-radius:4px;font-size:0.9rem;">
+                <b>Options régionales &amp; En-têtes :</b>
+                <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+                  <label><input type="checkbox" id="csv-header-cb" checked> ☑ <b>Première ligne contient les noms de champs</b></label>
+                  <label><input type="checkbox" checked disabled> ☑ <b>Encodage : Unicode (UTF-8)</b> (pour les accents)</label>
+                </div>
+              </div>
+            </div>
+
+            <p style="font-size:0.85rem;color:#555;margin-bottom:6px;">Aperçu des données avec le séparateur choisi :</p>
+            <div id="csv-preview-table" style="max-height:160px;overflow-y:auto;border:1px solid #ccc;">
+              <!-- Aperçu CSV -->
+            </div>
+          </div>
+
+          <div class="wizard-footer">
+            <span style="font-size:0.85rem;color:#777;">Access 2016 · Assistant Texte</span>
+            <button type="button" class="btn" id="csv-finish-btn" style="background:#a4373a;">Terminer l'importation</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- C. ASSISTANT EXPORTATION -->
+      <div id="wizard-export" class="wizard-box" style="display:none;">
+        <div class="wizard-content">
+          <div class="wizard-body">
+            <h3 style="margin:0 0 10px;color:#a4373a;font-size:1.1rem;">Assistant Exportation vers Excel ou CSV</h3>
+            <p style="font-size:0.9rem;color:#444;">Exportez directement les données d'une table ou d'une requête Access vers votre ordinateur :</p>
+
+            <div style="background:#f9f9f9;padding:14px;border:1px solid #ddd;border-radius:4px;margin-bottom:14px;font-size:0.9rem;">
+              <div style="margin-bottom:12px;">
+                <label style="font-weight:700;display:block;margin-bottom:4px;">Objet Access à exporter :</label>
+                <select id="export-object-select" style="padding:6px 10px;border-radius:4px;border:1px solid #ccc;font-size:0.9rem;width:260px;">
+                  <option value="CLIENT">Table : CLIENT (5 clients)</option>
+                  <option value="PRODUIT">Table : PRODUIT (5 produits)</option>
+                  <option value="COMMANDE">Table : COMMANDE (5 commandes)</option>
+                </select>
+              </div>
+
+              <div style="margin-bottom:12px;">
+                <label style="font-weight:700;display:block;margin-bottom:6px;">Format de destination :</label>
+                <div style="display:flex;gap:18px;">
+                  <label style="cursor:pointer;"><input type="radio" name="export-fmt" value="XLSX" checked> ◉ <b>Classeur Excel (*.xlsx)</b></label>
+                  <label style="cursor:pointer;"><input type="radio" name="export-fmt" value="CSV"> ○ <b>Fichier texte délimité (*.csv)</b></label>
+                </div>
+              </div>
+
+              <div>
+                <label style="cursor:pointer;color:#a4373a;font-weight:700;"><input type="checkbox" checked> ☑ Exporter les données avec la mise en forme et la disposition</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="wizard-footer">
+            <span style="font-size:0.85rem;color:#777;">Access 2016 · Exportation</span>
+            <button type="button" class="btn" id="export-run-btn" style="background:#1e7a34;">Exporter et Télécharger</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="pn">
+  <a href="animation.html">&larr; Animation : créer une base Access 2016</a>
+  <a href="ch7-requetes.html">7. Les requêtes &rarr;</a>
+</div>
+
+</main>
+<footer>
+  <p>Cours « Bases de données et Access 2016 » — proposé par Elabed Elmouldi</p>
+</footer>
+<script src="assets/suivi.js"></script>
+<script src="assets/simulations.js"></script>
+</body></html>
